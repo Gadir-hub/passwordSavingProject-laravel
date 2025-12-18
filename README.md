@@ -1,210 +1,312 @@
-Afetİm - Online Sales Platform
+Password Manager 🔐
 
-Afetİm is a dual-role (seller/buyer) online sales platform built with PHP and MySQL. Sellers can publish products, buyers can place orders, and real-time notifications facilitate communication between parties. ✨ Features Seller Features
+A secure and user-friendly password manager built with modern web technologies. Store, manage, and access your passwords safely with end-to-end encryption.
+✨ Features
 
-Publish and manage products
+    🔐 Secure Authentication: User login/register system with password hashing
 
-Track orders
+    🔒 Encrypted Storage: Passwords are encrypted before being saved to the database
 
-Send "Shipped" notifications to buyers
+    📱 Platform Management: Organize passwords by platform/service (Google, GitHub, Netflix, etc.)
 
-Sales management dashboard
+    📋 One-Click Copy: Copy passwords to clipboard with a single click
 
-Buyer Features
+    🗑️ Safe Deletion: Securely remove saved passwords when no longer needed
 
-Browse and search products
+    🔍 Easy Search: Quickly find specific credentials
 
-Create orders
+    👤 User Isolation: Each user only sees their own passwords
 
-Receive real-time notifications
+🛠️ Tech Stack
+Frontend
 
-Track order status
+    React.js - User interface
 
-System Features
+    Context API / Redux - State management
 
-Dual-role user authentication (Seller/Buyer)
+    Axios - HTTP client
 
-Real-time notification system
+    CSS Modules / Styled Components - Styling
 
-Order management workflow
+    Clipboard API - Copy functionality
 
-Product catalog management
+Backend
 
-Admin dashboard
+    Node.js + Express.js - Server framework
 
-🚀 Technology Stack
+    JWT (JSON Web Tokens) - Authentication
 
-Backend: PHP 8.x
+    bcrypt - Password hashing
 
-Frontend: HTML5, CSS3, JavaScript, Bootstrap 5
+    crypto-js or Node.js crypto module - Encryption
 
-Database: MySQL
+Database
 
-Server: Apache
+    MongoDB / PostgreSQL / SQLite - Data storage
 
-Session Management: PHP Sessions
+    Mongoose / Prisma / Sequelize - Database ORM
 
-Security: Password hashing, SQL injection prevention
-
-📦 Installation Prerequisites
-
-PHP 8.0 or higher
-
-MySQL 5.7 or higher
-
-Apache web server
-
-Composer (optional)
-
-Setup Steps
-
-Clone the repository:
-
+🚀 Quick Start
+1. Backend Setup
 bash
 
-git clone http://gitlab.tanersenturk.com.tr/jennifer-dotcom/afetim.git cd afetim
+# Create backend directory
+mkdir password-manager-backend
+cd password-manager-backend
 
-Configure database:
+# Initialize project
+npm init -y
 
-Create MySQL database
+# Install dependencies
+npm install express mongoose bcryptjs jsonwebtoken dotenv cors
+npm install --save-dev nodemon
 
-Import database schema from database/schema.sql
+# Create basic server
+touch server.js
 
-Update database credentials in config/database.php
-
-Configure application:
-
+2. Frontend Setup
 bash
 
-cp config/config.example.php config/config.php
-Edit config.php with your settings
+# Create React app
+npx create-react-app password-manager-frontend
+cd password-manager-frontend
 
-Set permissions:
+# Install additional dependencies
+npm install axios react-router-dom
 
+📁 Project Structure (Simple Version)
+text
+
+password-manager/
+├── backend/
+│   ├── models/          # Database models (User, Password)
+│   ├── routes/          # API routes (auth, passwords)
+│   ├── middleware/      # Auth middleware
+│   ├── .env            # Environment variables
+│   └── server.js       # Main server file
+│
+└── frontend/
+    ├── src/
+    │   ├── components/  # React components
+    │   ├── pages/       # Login, Dashboard, AddPassword
+    │   ├── services/    # API calls
+    │   ├── utils/       # Encryption helpers
+    │   └── App.js       # Main app component
+    └── public/
+
+🔐 Core Implementation
+Encryption/Decryption Utility
+javascript
+
+// utils/encryption.js
+const CryptoJS = require('crypto-js');
+
+const encryptPassword = (password, secretKey) => {
+  return CryptoJS.AES.encrypt(password, secretKey).toString();
+};
+
+const decryptPassword = (encryptedPassword, secretKey) => {
+  const bytes = CryptoJS.AES.decrypt(encryptedPassword, secretKey);
+  return bytes.toString(CryptoJS.enc.Utf8);
+};
+
+Password Model
+javascript
+
+// models/Password.js
+const mongoose = require('mongoose');
+
+const passwordSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  platform: { type: String, required: true },
+  username: { type: String, required: true },
+  encryptedPassword: { type: String, required: true },
+  createdAt: { type: Date, default: Date.now }
+});
+
+🎨 Key Components
+1. Login/Register Page
+
+    Email/Password authentication
+
+    Form validation
+
+    Error handling
+
+2. Dashboard
+
+    List all saved passwords
+
+    Search/filter functionality
+
+    Copy/Delete buttons for each entry
+
+3. Add Password Form
+
+    Platform name input
+
+    Username/email field
+
+    Password field (with show/hide toggle)
+
+    Generate strong password button
+
+4. Password Item Component
+jsx
+
+const PasswordItem = ({ platform, username, onCopy, onDelete }) => (
+  <div className="password-item">
+    <div>
+      <h4>{platform}</h4>
+      <p>{username}</p>
+    </div>
+    <div>
+      <button onClick={onCopy}>📋 Copy</button>
+      <button onClick={onDelete}>🗑️ Delete</button>
+    </div>
+  </div>
+);
+
+🔧 Environment Variables
+Backend (.env)
+env
+
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+ENCRYPTION_KEY=your_encryption_key
+
+Frontend (.env)
+env
+
+REACT_APP_API_URL=http://localhost:5000/api
+
+🚀 Deployment Options
+1. Free Hosting Options:
+
+    Frontend: Vercel, Netlify, GitHub Pages
+
+    Backend: Render, Railway, Cyclic
+
+    Database: MongoDB Atlas (free tier), Supabase, Firebase
+
+2. Local Development Only:
 bash
 
-chmod 755 uploads/ chmod 644 config/config.php
+# Run backend
+cd backend
+npm run dev
 
-Access application:
+# Run frontend
+cd frontend
+npm start
 
-Open browser: http://localhost/afetim
+🎯 Features to Implement (Step by Step)
+Phase 1: Basic MVP
 
-Default admin: admin@example.com / password123
+    User registration/login
 
-🎯 User Workflow Seller Flow
+    Add password with platform info
 
-Register as seller
+    View passwords list
 
-Add products with details
+    Copy password to clipboard
 
-Manage product listings
+Phase 2: Enhancements
 
-Receive order notifications
+    Password strength indicator
 
-Update order status (Shipped/Delivered)
+    Password generator
 
-Buyer Flow
+    Categories/tags for passwords
 
-Register as buyer
+    Import/export functionality
 
-Browse products
+Phase 3: Advanced
 
-Add to cart and checkout
+    Two-factor authentication
 
-Receive order confirmations
+    Browser extension
 
-Get shipping notifications
+    Mobile responsive design
 
-🔧 Project Structure text
+    Password breach checker
 
-afetim/ ├── assets/ │ ├── css/ # Stylesheets │ ├── js/ # JavaScript files │ └── images/ # Images and icons ├── config/ # Configuration files │ └── database.php # Database settings ├── controllers/ # Business logic ├── models/ # Database models ├── views/ # HTML templates │ ├── admin/ # Admin panel views │ ├── seller/ # Seller dashboard views │ └── buyer/ # Buyer interface views ├── uploads/ # File uploads directory ├── includes/ # Common functions └── database/ # SQL files └── schema.sql # Database schema
+💡 Project Value Statement
 
-📱 Screenshots
+    "In today's digital age where we use countless online services, remembering strong unique passwords for each platform is nearly impossible. Instead of using weak passwords or repeating the same password everywhere (a major security risk), this password manager provides a secure solution. It demonstrates practical full-stack development skills while solving a real-world problem."
 
-(Add your screenshots here)
+Why this project stands out:
 
-Login Page: Dual role selection
+    ✅ Solves actual user pain point
 
-Seller Dashboard: Product management
+    ✅ Demonstrates security knowledge (encryption, authentication)
 
-Buyer Interface: Product browsing
+    ✅ Shows full-stack capabilities
 
-Order Management: Status updates
+    ✅ Clean, user-friendly interface
 
-🔐 Security Features
+    ✅ Good code organization
 
-Password encryption using password_hash()
+📸 Screenshots (Add your own)
 
-Prepared statements for SQL queries
+    Login Screen - Clean authentication interface
 
-XSS prevention
+    Dashboard - List of all saved passwords
 
-CSRF protection
+    Add Password - Form for new entries
 
-Session management
+    Mobile View - Responsive design
 
-File upload validation
+🎓 Learning Outcomes
 
-📊 Database Schema
+By building this project, you'll master:
 
-Main tables:
+    Full-stack JavaScript development
 
-users (with role: seller/buyer)
+    User authentication & authorization
 
-products
+    Data encryption/decryption
 
-orders
+    REST API design
 
-order_items
+    State management in React
 
-notifications
+    Database design with MongoDB
 
-categories
+    Security best practices
 
-🚀 Deployment For Production:
+📝 Tips for Your Portfolio
 
-Update config/config.php with production settings
+    Add Live Demo: Deploy it somewhere (even if basic)
 
-Set secure database credentials
+    Write Clean Code: Good variable names, comments where needed
 
-Enable HTTPS
+    Document Well: Explain your technical decisions
 
-Configure .htaccess for security
+    Show Process: Consider adding a "How I built this" section
 
-Set proper file permissions
+    Be Honest: Mention it's a personal learning project
 
-🤝 Contributing
+🤔 FAQ
 
-Fork the repository
+Q: Is this secure for real use?
+A: This is a portfolio project. For actual password management, use established services like Bitwarden or 1Password.
 
-Create your feature branch (git checkout -b feature/amazing-feature)
+Q: What if I forget my master password?
+A: In this implementation, you cannot recover it. The encryption depends on it.
 
-Commit your changes (git commit -m 'Add amazing feature')
+Q: Can I add more features?
+A: Absolutely! This is a great base to build upon.
 
-Push to the branch (git push origin feature/amazing-feature)
+✨ Pro Tip: Add this to your portfolio with:
 
-Open a Pull Request
+    GitHub repository link
 
-📄 License
+    Short demo video (screen recording)
 
-This project is licensed under the MIT License - see the LICENSE file for details. 📞 Contact & Support
+    Explanation of what you learned
 
-Project Owner: Gadir
+    Technologies used section
 
-Repository: http://gitlab.tanersenturk.com.tr/jennifer-dotcom/afetim.git
-
-Issues: Use GitLab issue tracker
-
-🔄 Future Enhancements
-
-Mobile application
-
-Payment gateway integration
-
-Advanced analytics dashboard
-
-Multi-language support
-
-API for third-party integration
-
-Last Updated: November 2025
+    Future improvements ideas
